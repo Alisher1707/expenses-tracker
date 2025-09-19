@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Modal from './Modal';
 import './ProfileModal.css';
 
@@ -13,6 +13,7 @@ const ProfileModal = ({ isOpen, onClose }) => {
   });
 
   const [isEditing, setIsEditing] = useState(false);
+  const fileInputRef = useRef(null);
 
   // Load user data from localStorage when modal opens
   useEffect(() => {
@@ -57,19 +58,10 @@ const ProfileModal = ({ isOpen, onClose }) => {
   const handleInputChange = (e) => {
     const { name, value } = e.target;
 
-    if (name === 'phone') {
-      // Format phone number
-      const formattedPhone = formatPhoneNumber(value);
-      setProfile(prev => ({
-        ...prev,
-        [name]: formattedPhone
-      }));
-    } else {
-      setProfile(prev => ({
-        ...prev,
-        [name]: value
-      }));
-    }
+    setProfile(prev => ({
+      ...prev,
+      [name]: value
+    }));
   };
 
   const handleSave = () => {
@@ -114,6 +106,37 @@ const ProfileModal = ({ isOpen, onClose }) => {
     setIsEditing(false);
   };
 
+  const handleChangePhoto = () => {
+    fileInputRef.current?.click();
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      // Check file type
+      if (!file.type.startsWith('image/')) {
+        alert('Please select an image file');
+        return;
+      }
+
+      // Check file size (max 5MB)
+      if (file.size > 5 * 1024 * 1024) {
+        alert('File size should be less than 5MB');
+        return;
+      }
+
+      // Read file as data URL
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        setProfile(prev => ({
+          ...prev,
+          avatar: e.target.result
+        }));
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const getInitials = () => {
     const firstInitial = profile.firstName ? profile.firstName.charAt(0) : '';
     const lastInitial = profile.lastName ? profile.lastName.charAt(0) : '';
@@ -137,13 +160,26 @@ const ProfileModal = ({ isOpen, onClose }) => {
             )}
           </div>
           {isEditing && (
-            <button className="change-avatar-btn">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
-                <circle cx="12" cy="13" r="4"/>
-              </svg>
-              Change Photo
-            </button>
+            <>
+              <button
+                className="change-avatar-btn"
+                onClick={handleChangePhoto}
+                type="button"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                Change Photo
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="image/*"
+                onChange={handleFileChange}
+                style={{ display: 'none' }}
+              />
+            </>
           )}
         </div>
 
@@ -201,9 +237,10 @@ const ProfileModal = ({ isOpen, onClose }) => {
                 name="phone"
                 value={profile.phone}
                 onChange={handleInputChange}
+                placeholder="Enter your phone number"
               />
             ) : (
-              <div className="form-value">{profile.phone}</div>
+              <div className="form-value">{profile.phone || 'Not specified'}</div>
             )}
           </div>
 
@@ -215,14 +252,15 @@ const ProfileModal = ({ isOpen, onClose }) => {
                 name="dateOfBirth"
                 value={profile.dateOfBirth}
                 onChange={handleInputChange}
+                placeholder="Select your date of birth"
               />
             ) : (
               <div className="form-value">
-                {new Date(profile.dateOfBirth).toLocaleDateString('en-US', {
+                {profile.dateOfBirth ? new Date(profile.dateOfBirth).toLocaleDateString('en-US', {
                   year: 'numeric',
                   month: 'long',
                   day: 'numeric'
-                })}
+                }) : 'Not specified'}
               </div>
             )}
           </div>

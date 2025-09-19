@@ -177,3 +177,44 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+/* Dark mode styles */
+[data-theme="dark"] .balance-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .balance-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .balance-icon {
+  background-color: #334155;
+  color: #3b82f6;
+}
+
+[data-theme="dark"] .income-icon {
+  background-color: #166534;
+  color: #22c55e;
+}
+
+[data-theme="dark"] .expense-icon {
+  background-color: #991b1b;
+  color: #ef4444;
+}
+
+[data-theme="dark"] .balance-label {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .balance-amount {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .balance-loading {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  color: #f1f5f9;
+}

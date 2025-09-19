@@ -64,17 +64,17 @@ function App() {
             // Token invalid, clear storage and show auth
             localStorage.removeItem('userSession');
             localStorage.removeItem('userProfile');
-            setShowAuthModal(true);
+            setShowAuthModal(false);
           }
         } catch (error) {
           console.error('Session check failed:', error);
           // Clear invalid session
           localStorage.removeItem('userSession');
           localStorage.removeItem('userProfile');
-          setShowAuthModal(true);
+          setShowAuthModal(false);
         }
       } else {
-        setShowAuthModal(true);
+        setShowAuthModal(false);
       }
     };
 
@@ -153,6 +153,21 @@ function App() {
     }
   };
 
+  const handleGetStarted = () => {
+    // Check if user is already logged in
+    const userSession = localStorage.getItem('userSession');
+    if (userSession) {
+      // User is logged in, go to dashboard
+      setIsAuthenticated(true);
+      const userData = JSON.parse(userSession);
+      setUser(userData);
+      loadTransactions();
+    } else {
+      // User not logged in, show auth modal
+      setShowAuthModal(true);
+    }
+  };
+
   // Show login modal if not authenticated
   if (!isAuthenticated) {
     return (
@@ -188,7 +203,7 @@ function App() {
 
           <button
             className="get-started-btn"
-            onClick={() => setShowAuthModal(true)}
+            onClick={handleGetStarted}
           >
             {t('getStarted')}
           </button>

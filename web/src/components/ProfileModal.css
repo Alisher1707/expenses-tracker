@@ -1,5 +1,13 @@
 .profile-content {
   padding: 0;
+  max-height: 70vh;
+  overflow-y: auto;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* Internet Explorer 10+ */
+}
+
+.profile-content::-webkit-scrollbar {
+  display: none; /* Safari and Chrome */
 }
 
 .profile-avatar-section {
@@ -198,4 +206,57 @@
     width: 100%;
     justify-content: center;
   }
+}
+
+/* Dark mode styles - only for specific text labels */
+[data-theme="dark"] .form-group label {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .profile-avatar-section {
+  border-bottom: 1px solid #334155;
+}
+
+[data-theme="dark"] .form-value {
+  background: #374151;
+  border: 2px solid #4b5563;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .form-group input {
+  background: #374151;
+  border: 2px solid #4b5563;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .form-group input:focus {
+  background: #4b5563;
+  border-color: #60a5fa;
+}
+
+[data-theme="dark"] .profile-actions {
+  border-top: 1px solid #334155;
+}
+
+[data-theme="dark"] .change-avatar-btn {
+  background: #374151;
+  border: 2px solid #4b5563;
+  color: #d1d5db;
+}
+
+[data-theme="dark"] .change-avatar-btn:hover {
+  background: #4b5563;
+  border-color: #60a5fa;
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .btn-cancel {
+  background: #374151;
+  border: 2px solid #4b5563;
+  color: #d1d5db;
+}
+
+[data-theme="dark"] .btn-cancel:hover {
+  background: #4b5563;
+  border-color: #6b7280;
 }

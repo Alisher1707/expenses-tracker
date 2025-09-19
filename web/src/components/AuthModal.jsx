@@ -89,14 +89,19 @@ const AuthModal = ({ isOpen, onClose, onLogin }) => {
         if (response.success) {
           const { token, user } = response.data;
 
+          // Get existing profile data to preserve avatar and other info
+          const existingProfile = localStorage.getItem('userProfile');
+          const existingData = existingProfile ? JSON.parse(existingProfile) : {};
+
           // Store token and user data
           localStorage.setItem('userSession', JSON.stringify({ token, ...user }));
           localStorage.setItem('userProfile', JSON.stringify({
             firstName: user.firstName,
             lastName: user.lastName,
             email: user.email,
-            phone: '',
-            dateOfBirth: ''
+            phone: existingData.phone || '',
+            dateOfBirth: existingData.dateOfBirth || '',
+            avatar: existingData.avatar || null
           }));
 
           onLogin({ token, ...user });

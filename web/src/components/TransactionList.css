@@ -147,3 +147,44 @@
     font-size: 0.75rem;
   }
 }
+
+/* Dark mode styles */
+[data-theme="dark"] .list-title {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .transaction-card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .transaction-card:hover {
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.4), 0 4px 6px -2px rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="dark"] .transaction-category {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .transaction-date {
+  color: #94a3b8;
+}
+
+[data-theme="dark"] .icon.income {
+  background-color: #166534;
+  color: #22c55e;
+}
+
+[data-theme="dark"] .icon.expense {
+  background-color: #991b1b;
+  color: #ef4444;
+}
+
+[data-theme="dark"] .empty-state h3 {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .empty-state {
+  color: #94a3b8;
+}

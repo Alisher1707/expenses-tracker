@@ -174,3 +174,16 @@
     align-items: stretch;
   }
 }
+
+/* Dark mode styles - only for specific text labels */
+[data-theme="dark"] .section-title {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .setting-item label {
+  color: #f1f5f9;
+}
+
+[data-theme="dark"] .checkbox-label {
+  color: #f1f5f9;
+}

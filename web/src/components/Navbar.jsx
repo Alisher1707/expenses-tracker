@@ -11,7 +11,8 @@ const Navbar = ({ onLogout }) => {
   const [userData, setUserData] = useState({
     firstName: '',
     lastName: '',
-    email: ''
+    email: '',
+    avatar: null
   });
   const profileRef = useRef(null);
 
@@ -28,7 +29,8 @@ const Navbar = ({ onLogout }) => {
         setUserData({
           firstName: sessionData.firstName || profileData.firstName || 'User',
           lastName: sessionData.lastName || profileData.lastName || '',
-          email: sessionData.email || profileData.email || 'user@example.com'
+          email: sessionData.email || profileData.email || 'user@example.com',
+          avatar: profileData.avatar || null
         });
       }
     };
@@ -82,7 +84,8 @@ const Navbar = ({ onLogout }) => {
       setUserData({
         firstName: sessionData.firstName || profileData.firstName || 'User',
         lastName: sessionData.lastName || profileData.lastName || '',
-        email: sessionData.email || profileData.email || 'user@example.com'
+        email: sessionData.email || profileData.email || 'user@example.com',
+        avatar: profileData.avatar || null
       });
     }
   };
@@ -115,23 +118,40 @@ const Navbar = ({ onLogout }) => {
 
         <div className="navbar-profile" ref={profileRef}>
           <div className="profile-icon" onClick={toggleProfile}>
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2"/>
-              <path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" strokeWidth="2"/>
-            </svg>
+            {userData.avatar ? (
+              <img
+                src={userData.avatar}
+                alt="Profile"
+                style={{
+                  width: '100%',
+                  height: '100%',
+                  borderRadius: '50%',
+                  objectFit: 'cover'
+                }}
+              />
+            ) : (
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle cx="12" cy="8" r="4" stroke="currentColor" strokeWidth="2"/>
+                <path d="M20 21a8 8 0 1 0-16 0" stroke="currentColor" strokeWidth="2"/>
+              </svg>
+            )}
           </div>
 
           {isProfileOpen && (
             <div className="profile-dropdown">
               <div className="profile-header">
                 <div className="profile-avatar">
-                  <span>{getInitials()}</span>
+                  {userData.avatar ? (
+                    <img src={userData.avatar} alt="Profile" style={{width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover'}} />
+                  ) : (
+                    <span>{getInitials()}</span>
+                  )}
                 </div>
                 <div className="profile-info">
                   <h4>{getFullName()}</h4>
